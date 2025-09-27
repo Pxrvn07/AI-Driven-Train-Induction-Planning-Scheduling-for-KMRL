@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMRL Smart Scheduling System - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .metro-side {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(0, 87, 183, 0.95), rgba(0, 166, 81, 0.9)), 
+                        url('https://i.pinimg.com/736x/23/2f/b0/232fb090f3a4298fed6b09d0da9c1138.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            padding: 40px 30px;
+        }
+
+        .metro-side::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80"><line x1="0" y1="40" x2="400" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="3"/><line x1="0" y1="45" x2="400" y2="45" stroke="rgba(255,255,255,0.3)" stroke-width="3"/><rect x="0" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="50" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="100" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="150" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="200" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="250" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="300" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/><rect x="350" y="38" width="15" height="9" fill="rgba(255,255,255,0.2)"/></svg>') repeat-x;
+        }
+
+        .metro-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .metro-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .metro-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .sign-in-side {
+            flex: 1;
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fafbfc;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #0057b7, #00a651);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .logo {
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #718096;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #0057b7;
+            box-shadow: 0 0 0 3px rgba(0, 87, 183, 0.08);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .remember-me label {
+            margin-bottom: 0;
+            font-weight: 400;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #0057b7, #00a651);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 87, 183, 0.25);
+            font-family: inherit;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 87, 183, 0.3);
+            background: linear-gradient(45deg, #004494, #008c43);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 15px rgba(0, 87, 183, 0.25);
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(113, 128, 150, 0.15);
+        }
+
+        .footer-links a {
+            color: #0057b7;
+            text-decoration: none;
+            font-size: 0.875rem;
+            margin: 0 12px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #00a651;
+            text-decoration: underline;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 420px;
+                height: auto;
+                margin: 20px;
+            }
+
+            .metro-side {
+                min-height: 180px;
+                padding: 30px 20px;
+            }
+
+            .sign-in-side {
+                padding: 35px 25px;
+            }
+
+            .metro-title {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+
+            .metro-subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animation for smooth entrance */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Metro Image Side -->
+        <div class="metro-side">
+            <div class="metro-content">
+                <div class="logo">
+                    <svg width="80" height="60" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Metro Train Body -->
+                        <rect x="2" y="6" width="28" height="12" rx="6" fill="white" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                        
+                        <!-- Train Windows -->
+                        <rect x="5" y="9" width="4" height="3" rx="1" fill="#0057b7" opacity="0.9"/>
+                        <rect x="11" y="9" width="4" height="3" rx="1" fill="#0057b7" opacity="0.9"/>
+                        <rect x="17" y="9" width="4" height="3" rx="1" fill="#0057b7" opacity="0.9"/>
+                        <rect x="23" y="9" width="4" height="3" rx="1" fill="#0057b7" opacity="0.9"/>
+                        
+                        <!-- Train Door -->
+                        <rect x="14" y="13" width="4" height="4" rx="1" fill="rgba(255,255,255,0.9)"/>
+                        <line x1="16" y1="13" x2="16" y2="17" stroke="#0057b7" stroke-width="0.8"/>
+                        
+                        <!-- Train Wheels -->
+                        <circle cx="8" cy="19" r="2" fill="#00a651"/>
+                        <circle cx="24" cy="19" r="2" fill="#00a651"/>
+                        
+                        <!-- Metro Track -->
+                        <rect x="0" y="21" width="32" height="1" fill="rgba(255,255,255,0.6)"/>
+                        <rect x="0" y="22.5" width="32" height="0.5" fill="rgba(255,255,255,0.4)"/>
+                        
+                        <!-- Pantograph -->
+                        <polygon points="15,6 17,6 16,2 15,2" fill="rgba(255,255,255,0.8)"/>
+                        <line x1="13" y1="2" x2="19" y2="2" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                    </svg>
+                </div>
+                <h1 class="metro-title">KMRL</h1>
+                <p class="metro-subtitle">Kochi Metro Rail Limited<br>Smart Scheduling System</p>
+            </div>
+        </div>
+
+        <!-- Sign In Side -->
+        <div class="sign-in-side">
+            <div class="header">
+                <h1 class="title">Welcome Back</h1>
+                <p class="subtitle">Sign in to access the metro control system</p>
+            </div>
+
+            <form id="loginForm" action="http://localhost:3000/" method="POST">
+                <div class="form-group">
+                    <label for="username">Employee ID</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+
+            <div class="footer-links">
+                <a href="/forgot-password">Forgot Password?</a>
+                <a href="/help">Need Help?</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced form validation and UX
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const submitBtn = document.querySelector('.login-btn');
+            
+            if (!username || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.textContent = 'Signing In...';
+            submitBtn.disabled = true;
+
+            // Simulate authentication (replace with real API call)
+            setTimeout(() => {
+                console.log('Login attempt:', { username, password });
+                
+                // Success simulation
+                submitBtn.textContent = 'Success!';
+                submitBtn.style.background = 'linear-gradient(45deg, #00a651, #4CAF50)';
+                
+                setTimeout(() => {
+                    window.location.href = 'http://localhost:3000/';
+                }, 500);
+            }, 1000);
+        });
+
+        // Input focus animations
+        const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+                this.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
